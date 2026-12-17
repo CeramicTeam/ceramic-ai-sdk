@@ -23,7 +23,7 @@ describe('ceramicSearch', () => {
 
   beforeEach(() => {
     mockSearch = vi.fn().mockResolvedValue(MOCK_RESPONSE);
-    MockCeramic.mockImplementation(() => ({ search: mockSearch }));
+    MockCeramic.mockImplementation(function () { return { search: mockSearch }; });
     delete process.env.CERAMIC_API_KEY;
   });
 
